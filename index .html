@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rose Day Surprise</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background: linear-gradient(135deg,#ffc0cb,#ffe4e1);
+    margin:0;
+    padding:0;
+}
+
+/* Pages */
+.page{
+    display:none;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.active{
+    display:flex;
+}
+
+/* Button */
+button{
+    padding:15px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+button:hover{
+    background:#ff1e4d;
+}
+
+/* Roses */
+.roses{
+    display:flex;
+    gap:30px;
+    margin-top:30px;
+}
+
+.rose{
+    font-size:60px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.rose:hover{
+    transform:scale(1.2);
+}
+
+/* Letter */
+.letter-box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    width:80%;
+    max-width:400px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+    <h1>Happy Rose Day 💗</h1>
+    <p>A special surprise waiting for u</p>
+    <button onclick="openPage('page2')">Open Surprise</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+    <h2>Pick a rose for hidden msg 🌹</h2>
+    <div class="roses">
+        <div class="rose" onclick="wrongRose()">🌹</div>
+        <div class="rose" onclick="openPage('page3')">🌹</div>
+        <div class="rose" onclick="wrongRose()">🌹</div>
+    </div>
+</div>
+
+<!-- Page 3 Letter -->
+<div class="page" id="page3">
+    <div class="letter-box">
+        <h2>💌 Hidden Letter</h2>
+        <p>
+        Just like this rose,<br><br>
+        you make my life beautiful 🌹
+        </p>
+    </div>
+</div>
+
+<script>
+function openPage(pageId){
+    let pages=document.querySelectorAll(".page");
+    pages.forEach(p=>p.classList.remove("active"));
+    document.getElementById(pageId).classList.add("active");
+}
+
+function wrongRose(){
+    alert("Try another rose 🌸");
+}
+</script>
+
+</body>
+</html>
